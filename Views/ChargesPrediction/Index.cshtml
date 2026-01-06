@@ -1,0 +1,72 @@
+﻿@model Insurance.Models.ChargesPredictionViewModel
+@{
+    ViewData["Title"] = "Predicție costuri";
+}
+
+<h2>Predicție costuri medicale</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-2">
+                <label asp-for="Age" class="form-label"></label>
+                <input asp-for="Age" class="form-control" />
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Sex" class="form-label"></label>
+                <select asp-for="Sex" class="form-control">
+                    <option value="male">male</option>
+                    <option value="female">female</option>
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Bmi" class="form-label"></label>
+                <input asp-for="Bmi" class="form-control" />
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Children" class="form-label"></label>
+                <input asp-for="Children" class="form-control" />
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Smoker" class="form-label"></label>
+                <select asp-for="Smoker" class="form-control">
+                    <option value="false">No</option>
+                    <option value="true">Yes</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Region" class="form-label"></label>
+                <select asp-for="Region" class="form-control">
+                    <option>northeast</option>
+                    <option>northwest</option>
+                    <option>southeast</option>
+                    <option>southwest</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Prezice</button>
+        </form>
+    </div>
+
+    <div class="col-md-5 offset-md-1">
+        @if (Model.PredictedCharges != null)
+        {
+            <h4>Rezultat</h4>
+            <p><b>Cost estimat:</b> @Model.PredictedCharges</p>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

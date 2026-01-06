@@ -1,5 +1,7 @@
 using Insurance.Data;
 using Microsoft.EntityFrameworkCore;
+using Insurance.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +9,11 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<InsuranceContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("InsuranceContext")));
+
+builder.Services.AddHttpClient<IChargesPredictionService, ChargesPredictionService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:61926");
+});
 
 var app = builder.Build();
 
