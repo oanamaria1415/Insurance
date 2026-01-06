@@ -20,11 +20,22 @@ namespace Insurance.Controllers
         }
 
         // GET: Policies
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string sortOrder)
         {
-            var insuranceContext = _context.Policy.Include(p => p.Customer);
-            return View(await insuranceContext.ToListAsync());
+            ViewData["PremiumSort"] = sortOrder == "premium" ? "premium_desc" : "premium";
+
+            IQueryable<Policy> policies = _context.Policy.Include(p => p.Customer);
+
+            policies = sortOrder switch
+            {
+                "premium_desc" => policies.OrderByDescending(p => p.BasePremium),
+                "premium" => policies.OrderBy(p => p.BasePremium),
+                _ => policies
+            };
+
+            return View(await policies.ToListAsync());
         }
+
 
         // GET: Policies/Details/5
         public async Task<IActionResult> Details(int? id)

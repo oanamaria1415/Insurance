@@ -25,8 +25,9 @@
                 @Html.DisplayNameFor(model => model.Status)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.BasePremium)
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["PremiumSort"]">Base Premium</a>
             </th>
+
             <th>
                 @Html.DisplayNameFor(model => model.Customer)
             </th>
@@ -52,7 +53,8 @@
                 @Html.DisplayFor(modelItem => item.BasePremium)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Customer.CustomerID)
+                    @item.Customer.FullName
+
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.PolicyID">Edit</a> |

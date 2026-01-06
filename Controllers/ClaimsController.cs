@@ -22,9 +22,14 @@ namespace Insurance.Controllers
         // GET: Claims
         public async Task<IActionResult> Index()
         {
-            var insuranceContext = _context.Claim.Include(c => c.Policy).Include(c => c.Provider);
+            var insuranceContext = _context.Claim
+                .Include(c => c.Policy)
+                    .ThenInclude(p => p.Customer)
+                .Include(c => c.Provider);
+
             return View(await insuranceContext.ToListAsync());
         }
+
 
         // GET: Claims/Details/5
         public async Task<IActionResult> Details(int? id)
