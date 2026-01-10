@@ -1,0 +1,36 @@
+﻿@model InsuranceGrpc.CustomerList
+
+
+
+<h1>Customers gRPC</h1>
+<p><a asp-action="Create">Create New</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>FullName</th>
+            <th>Age</th>
+            <th>Sex</th>
+            <th>Bmi</th>
+            <th>Children</th>
+            <th>Smoker</th>
+            <th>Region</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Item)
+        {
+            <tr>
+                <td>@c.FullName</td>
+                <td>@c.Age</td>
+                <td>@c.Sex</td>
+                <td>@c.Bmi</td>
+                <td>@c.Children</td>
+                <td>@c.Smoker</td>
+                <td>@c.Region</td>
+                <td><a asp-action="Delete" asp-route-id="@c.CustomerId">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

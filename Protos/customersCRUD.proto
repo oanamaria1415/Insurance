@@ -1,0 +1,37 @@
+﻿syntax = "proto3";
+
+// Namespace-ul C# generat (folosit și în MVC, și în gRPC server)
+option csharp_namespace = "InsuranceGrpc";
+
+// Package gRPC (FOARTE IMPORTANT să fie identic)
+package insurancegrpc;
+
+// ================= SERVICE =================
+service CustomerService {
+  rpc GetAll (Empty) returns (CustomerList);
+  rpc Get (CustomerId) returns (Customer);
+  rpc Insert (Customer) returns (Empty);
+  rpc Delete (CustomerId) returns (Empty);
+}
+
+// ================= MESSAGES =================
+message Empty {}
+
+message CustomerId {
+  int32 id = 1;
+}
+
+message Customer {
+  int32 customerId = 1;
+  string fullName = 2;
+  int32 age = 3;
+  string sex = 4;
+  double bmi = 5;
+  int32 children = 6;
+  string smoker = 7;
+  string region = 8;
+}
+
+message CustomerList {
+  repeated Customer item = 1;
+}
